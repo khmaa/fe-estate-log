@@ -39,6 +39,28 @@ describe('AppShell', () => {
     ).toBeInTheDocument();
   });
 
+  it('applies focus and reduced-motion styles to header controls', () => {
+    renderShell();
+
+    const header = within(screen.getByRole('banner'));
+    const navigation = within(header.getByRole('navigation'));
+    const languages = within(header.getByRole('group', { name: 'Language' }));
+
+    for (const control of [
+      navigation.getByRole('link', { name: 'Visit Logs' }),
+      navigation.getByRole('link', { name: 'Showcase' }),
+      languages.getByRole('button', { name: 'EN' }),
+      languages.getByRole('button', { name: 'KO' }),
+    ]) {
+      expect(control).toHaveClass(
+        'transition-colors',
+        'focus-visible:outline-focus',
+        'focus-visible:outline-2',
+        'motion-reduce:transition-none',
+      );
+    }
+  });
+
   it('renders the demo mode indicator when demo mode is enabled', () => {
     isDemoModeEnabled.mockReturnValue(true);
 

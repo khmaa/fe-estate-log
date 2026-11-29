@@ -3,9 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router-dom';
 import { isDemoModeEnabled } from '../config/demoMode';
 
+const headerInteractionClasses =
+  'transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none';
+
 const navigationLinkClassName = ({ isActive }: { isActive: boolean }) =>
   [
-    'rounded-full px-4 py-2 text-sm font-medium transition-colors',
+    'rounded-full px-4 py-2 text-sm font-medium',
+    headerInteractionClasses,
     isActive
       ? 'bg-foreground text-background'
       : 'bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
@@ -59,7 +63,8 @@ const AppShell = () => {
                 type="button"
                 aria-pressed={activeLanguage === 'en'}
                 className={[
-                  'rounded-full px-3 py-1 text-xs font-semibold transition-colors',
+                  'rounded-full px-3 py-1 text-xs font-semibold',
+                  headerInteractionClasses,
                   activeLanguage === 'en'
                     ? 'bg-foreground text-background'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
@@ -72,7 +77,8 @@ const AppShell = () => {
                 type="button"
                 aria-pressed={activeLanguage === 'ko'}
                 className={[
-                  'rounded-full px-3 py-1 text-xs font-semibold transition-colors',
+                  'rounded-full px-3 py-1 text-xs font-semibold',
+                  headerInteractionClasses,
                   activeLanguage === 'ko'
                     ? 'bg-foreground text-background'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
