@@ -70,6 +70,13 @@ describe('App', () => {
       await screen.findByRole('heading', { name: '임장 기록 워크스페이스' }),
     ).toBeInTheDocument();
     expect(document.documentElement).toHaveAttribute('lang', 'ko');
+    const koreanLanguageGroup = screen.getByRole('group', { name: '언어' });
+    expect(
+      within(koreanLanguageGroup).getByRole('button', {
+        name: 'KO',
+        pressed: true,
+      }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('main', { name: '임장 기록 워크스페이스' }),
     ).toBeInTheDocument();
@@ -108,6 +115,9 @@ describe('App', () => {
       await screen.findByRole('heading', { name: 'Visit logs workspace' }),
     ).toBeInTheDocument();
     expect(document.documentElement).toHaveAttribute('lang', 'en');
+    expect(
+      screen.getByRole('button', { name: 'EN', pressed: true }),
+    ).toBeInTheDocument();
   });
 
   it('hydrates visit log filters from the query string', async () => {
