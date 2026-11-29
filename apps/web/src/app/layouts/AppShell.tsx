@@ -14,6 +14,7 @@ const navigationLinkClassName = ({ isActive }: { isActive: boolean }) =>
 const AppShell = () => {
   const { i18n, t } = useTranslation();
   const isDemoMode = isDemoModeEnabled();
+  const activeLanguage = i18n.resolvedLanguage ?? i18n.language;
 
   const handleLanguageChange = (language: 'en' | 'ko') => {
     void i18n.changeLanguage(language);
@@ -52,12 +53,14 @@ const AppShell = () => {
             <div
               className="flex items-center gap-2 rounded-full border border-border bg-background px-2 py-1"
               aria-label={t('app.language.label')}
+              role="group"
             >
               <button
                 type="button"
+                aria-pressed={activeLanguage === 'en'}
                 className={[
                   'rounded-full px-3 py-1 text-xs font-semibold transition-colors',
-                  i18n.language === 'en'
+                  activeLanguage === 'en'
                     ? 'bg-foreground text-background'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                 ].join(' ')}
@@ -67,9 +70,10 @@ const AppShell = () => {
               </button>
               <button
                 type="button"
+                aria-pressed={activeLanguage === 'ko'}
                 className={[
                   'rounded-full px-3 py-1 text-xs font-semibold transition-colors',
-                  i18n.language === 'ko'
+                  activeLanguage === 'ko'
                     ? 'bg-foreground text-background'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                 ].join(' ')}

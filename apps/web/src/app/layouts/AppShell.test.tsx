@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { i18n } from '../i18n';
@@ -25,6 +25,18 @@ const renderShell = () => {
 describe('AppShell', () => {
   afterEach(() => {
     isDemoModeEnabled.mockReset();
+  });
+
+  it('exposes the active language in a named button group', () => {
+    renderShell();
+
+    const languageGroup = screen.getByRole('group', { name: 'Language' });
+    expect(
+      within(languageGroup).getByRole('button', { name: 'EN', pressed: true }),
+    ).toBeInTheDocument();
+    expect(
+      within(languageGroup).getByRole('button', { name: 'KO', pressed: false }),
+    ).toBeInTheDocument();
   });
 
   it('renders the demo mode indicator when demo mode is enabled', () => {
