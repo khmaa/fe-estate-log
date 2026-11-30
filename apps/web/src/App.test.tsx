@@ -80,10 +80,12 @@ describe('App', () => {
     expect(
       screen.getByRole('main', { name: '임장 기록 워크스페이스' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '임장 기록' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+    const primaryNavigation = screen.getByRole('navigation', {
+      name: '주 메뉴',
+    });
+    expect(
+      within(primaryNavigation).getByRole('link', { name: '임장 기록' }),
+    ).toHaveAttribute('aria-current', 'page');
     expect(
       screen.getByRole('button', { name: '임장 기록 생성' }),
     ).toBeInTheDocument();

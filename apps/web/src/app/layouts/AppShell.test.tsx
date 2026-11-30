@@ -43,7 +43,9 @@ describe('AppShell', () => {
     renderShell();
 
     const header = within(screen.getByRole('banner'));
-    const navigation = within(header.getByRole('navigation'));
+    const navigation = within(
+      header.getByRole('navigation', { name: 'Primary' }),
+    );
     const languages = within(header.getByRole('group', { name: 'Language' }));
 
     for (const control of [
