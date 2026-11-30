@@ -12,6 +12,7 @@
       "label": "Language"
     },
     "nav": {
+      "label": "Primary",
       "showcase": "Showcase",
       "visitLogs": "Visit Logs"
     },

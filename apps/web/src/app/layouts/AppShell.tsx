@@ -46,7 +46,10 @@ const AppShell = () => {
                 </span>
               </div>
             ) : null}
-            <nav className="flex flex-wrap items-center gap-2">
+            <nav
+              aria-label={t('app.nav.label')}
+              className="flex flex-wrap items-center gap-2"
+            >
               <NavLink to="/visit-logs" className={navigationLinkClassName}>
                 {t('app.nav.visitLogs')}
               </NavLink>
