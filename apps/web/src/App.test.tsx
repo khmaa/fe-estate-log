@@ -228,6 +228,23 @@ describe('App', () => {
     ).not.toBeChecked();
   });
 
+  it('updates the tab title when navigating and changing language', async () => {
+    renderApp('/visit-logs');
+
+    await screen.findByRole('heading', { name: 'Visit logs workspace' });
+    expect(document.title).toBe('Visit Logs | fe-estate-log');
+
+    fireEvent.click(screen.getByRole('link', { name: 'Showcase' }));
+
+    await screen.findByRole('heading', { name: 'Shared UI Showcase' });
+    expect(document.title).toBe('Showcase | fe-estate-log');
+
+    fireEvent.click(screen.getByRole('button', { name: 'KO' }));
+
+    await screen.findByRole('heading', { name: '공용 UI 쇼케이스' });
+    expect(document.title).toBe('쇼케이스 | fe-estate-log');
+  });
+
   it('switches the showcase page copy to Korean', async () => {
     renderApp('/showcase');
 
@@ -258,6 +275,7 @@ describe('App', () => {
     expect(
       await screen.findByRole('heading', { name: 'Page not found' }),
     ).toBeInTheDocument();
+    expect(document.title).toBe('Page not found | fe-estate-log');
     expect(
       screen.getByRole('link', { name: 'Go to visit logs' }),
     ).toHaveAttribute('href', '/visit-logs');
@@ -422,6 +440,7 @@ describe('App', () => {
     expect(
       screen.getByRole('main', { name: '연남동 부티크 상가 코너' }),
     ).toBeInTheDocument();
+    expect(document.title).toBe('Visit log details | fe-estate-log');
     expect(
       screen.getByRole('button', { name: 'Back to visit logs' }),
     ).toBeInTheDocument();

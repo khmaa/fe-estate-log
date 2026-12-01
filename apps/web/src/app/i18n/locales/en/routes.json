@@ -8,6 +8,9 @@
     "description": "The route you requested is not available in the current web workspace. Use the primary navigation or go back to the visit logs page.",
     "title": "Page not found"
   },
+  "pageTitles": {
+    "visitLogDetail": "Visit log details"
+  },
   "routeError": {
     "actions": {
       "showcase": "Open showcase",
