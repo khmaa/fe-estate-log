@@ -3,13 +3,15 @@ import { useTranslation } from 'react-i18next';
 
 const RouteTitle = ({
   children,
+  title: customTitle,
   titleKey,
 }: {
   children: ReactNode;
+  title?: string;
   titleKey: string;
 }) => {
   const { t } = useTranslation();
-  const title = t(titleKey);
+  const title = customTitle ?? t(titleKey);
 
   useEffect(() => {
     document.title = `${title} | fe-estate-log`;

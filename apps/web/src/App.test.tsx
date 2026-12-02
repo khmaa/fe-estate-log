@@ -389,6 +389,11 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
 
     expect(await screen.findByText('Visit log updated')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(document.title).toBe(
+        '삼성동 한강뷰 아파트 수정 메모 | fe-estate-log',
+      );
+    });
     expect(
       screen.getByText(
         '"삼성동 한강뷰 아파트 수정 메모" was updated and synced to the detail view.',
@@ -440,7 +445,7 @@ describe('App', () => {
     expect(
       screen.getByRole('main', { name: '연남동 부티크 상가 코너' }),
     ).toBeInTheDocument();
-    expect(document.title).toBe('Visit log details | fe-estate-log');
+    expect(document.title).toBe('연남동 부티크 상가 코너 | fe-estate-log');
     expect(
       screen.getByRole('button', { name: 'Back to visit logs' }),
     ).toBeInTheDocument();
@@ -453,6 +458,7 @@ describe('App', () => {
     expect(
       await screen.findByText(/2026년 3월 \d+일/, { selector: 'time' }),
     ).toHaveAttribute('datetime', timestamp);
+    expect(document.title).toBe('연남동 부티크 상가 코너 | fe-estate-log');
   });
 
   it('moves between visit log pages through the pagination controls', async () => {
@@ -512,5 +518,6 @@ describe('App', () => {
     expect(
       screen.getByRole('main', { name: 'Visit log not found' }),
     ).toBeInTheDocument();
+    expect(document.title).toBe('Visit log not found | fe-estate-log');
   });
 });
