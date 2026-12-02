@@ -1,4 +1,5 @@
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { RouteTitle } from '../app/components/RouteTitle';
 import { VisitLogDeleteDialog } from '../features/visit-logs/components/VisitLogDeleteDialog';
 import { VisitLogDetailScreen } from '../features/visit-logs/components/VisitLogDetailScreen';
 import { VisitLogEditDialog } from '../features/visit-logs/components/VisitLogEditDialog';
@@ -24,8 +25,18 @@ const VisitLogDetailPage = () => {
     setEditDialogOpen,
   } = useVisitLogDetailFlow({ navigate, returnPath });
 
+  const hasRequestError = isError && errorType === 'unknown';
+  const titleKey = isLoading
+    ? 'pageTitles.visitLogDetail'
+    : hasRequestError
+      ? 'visitLogs.detail.error.title'
+      : 'visitLogs.detail.empty.title';
+
   return (
-    <>
+    <RouteTitle
+      title={isLoading || hasRequestError ? undefined : log?.title}
+      titleKey={titleKey}
+    >
       <VisitLogDetailScreen
         errorType={errorType}
         isActionDisabled={isActionDisabled}
@@ -51,7 +62,7 @@ const VisitLogDetailPage = () => {
         onOpenChange={setDeleteDialogOpen}
         onDeleted={handleDeleted}
       />
-    </>
+    </RouteTitle>
   );
 };
 

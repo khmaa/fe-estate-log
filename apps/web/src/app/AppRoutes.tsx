@@ -52,10 +52,17 @@ const appRoutes = createRoutesFromElements(
     />
     <Route
       path="/visit-logs/:visitLogId"
-      element={withRouteSuspense(
-        'pageTitles.visitLogDetail',
-        <VisitLogDetailPage />,
-      )}
+      element={
+        <Suspense
+          fallback={
+            <RouteTitle titleKey="pageTitles.visitLogDetail">
+              <RouteLoadingFallback />
+            </RouteTitle>
+          }
+        >
+          <VisitLogDetailPage />
+        </Suspense>
+      }
     />
     <Route
       path="/showcase"
