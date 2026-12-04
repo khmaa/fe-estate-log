@@ -3,12 +3,16 @@ import { useTranslation } from 'react-i18next';
 
 const RouteLoadingFallback = () => {
   const { t } = useTranslation();
+  const loadingLabel = t('app.routeLoading.label');
 
   return (
     <main
       className="min-h-[calc(100vh-89px)] px-6 py-16"
-      aria-label={t('app.routeLoading.label')}
+      aria-label={loadingLabel}
     >
+      <p className="sr-only" role="status">
+        {loadingLabel}
+      </p>
       <section className="mx-auto flex max-w-5xl flex-col gap-8">
         <div className="flex flex-wrap items-center gap-3">
           <Skeleton className="h-7 w-28 rounded-full" />
