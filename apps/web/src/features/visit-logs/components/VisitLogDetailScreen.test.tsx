@@ -34,9 +34,9 @@ describe('VisitLogDetailScreen', () => {
     expect(
       screen.getByRole('main', { name: 'Loading visit log detail' }),
     ).toHaveAttribute('aria-busy', 'true');
-    expect(
-      screen.getByRole('status', { name: 'Loading visit log detail' }),
-    ).toBeInTheDocument();
+    const status = screen.getByRole('status');
+    expect(status).toHaveTextContent('Loading visit log detail');
+    expect(status.closest('[aria-busy="true"]')).toBeNull();
   });
 
   it('renders a visit log detail view', () => {
@@ -63,6 +63,7 @@ describe('VisitLogDetailScreen', () => {
       }),
     ).toBeInTheDocument();
     expect(screen.queryByText('Handled by Minji Park')).toBeNull();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
     expect(screen.getByText('Minji Park')).toBeInTheDocument();
   });
 
