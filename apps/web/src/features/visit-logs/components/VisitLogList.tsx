@@ -82,15 +82,18 @@ const VisitLogList = ({
       className="grid gap-6"
       role="region"
     >
-      {logs.map((log) => (
-        <VisitLogCard
-          key={log.id}
-          log={log}
-          onDuplicateDraft={onDuplicateDraft}
-          onOpenDetails={onOpenDetails}
-          onPrefetchDetails={onPrefetchDetails}
-        />
-      ))}
+      <ul className="grid list-none gap-6" role="list">
+        {logs.map((log) => (
+          <li key={log.id}>
+            <VisitLogCard
+              log={log}
+              onDuplicateDraft={onDuplicateDraft}
+              onOpenDetails={onOpenDetails}
+              onPrefetchDetails={onPrefetchDetails}
+            />
+          </li>
+        ))}
+      </ul>
       <VisitLogPagination
         page={page}
         pageSize={pageSize}
