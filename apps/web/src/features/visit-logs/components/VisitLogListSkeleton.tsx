@@ -5,15 +5,14 @@ const VisitLogListSkeleton = () => {
   const { t } = useTranslation();
 
   return (
-    <div
-      aria-label={t('visitLogs.list.loadingLabel')}
-      className="grid gap-6"
-      data-testid="visit-log-list-skeleton"
-      role="status"
-    >
+    <div className="grid gap-6" data-testid="visit-log-list-skeleton">
+      <p className="sr-only" role="status">
+        {t('visitLogs.list.loadingLabel')}
+      </p>
       {Array.from({ length: 2 }, (_, index) => (
         <div
           key={index}
+          aria-hidden="true"
           className="rounded-[28px] border border-border bg-surface p-6 shadow-soft"
           data-testid="visit-log-card-skeleton"
         >

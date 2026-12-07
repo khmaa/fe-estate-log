@@ -36,9 +36,7 @@ describe('VisitLogList', () => {
     );
 
     expect(screen.getByTestId('visit-log-list-skeleton')).toBeInTheDocument();
-    expect(
-      screen.getByRole('status', { name: 'Loading visit logs' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Loading visit logs');
     expect(screen.getAllByTestId('visit-log-card-skeleton')).toHaveLength(2);
   });
 
@@ -126,6 +124,7 @@ describe('VisitLogList', () => {
     expect(
       screen.getByRole('region', { name: 'Visit log results' }),
     ).toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
   it('renders pagination controls when multiple pages exist', () => {
