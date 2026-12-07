@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { VisitLogList } from './VisitLogList';
 
@@ -121,9 +121,12 @@ describe('VisitLogList', () => {
     expect(
       screen.getByText('Samsung-dong river-view apartment'),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('region', { name: 'Visit log results' }),
-    ).toBeInTheDocument();
+    const results = screen.getByRole('region', { name: 'Visit log results' });
+    const list = within(results).getByRole('list');
+    const items = within(list).getAllByRole('listitem');
+
+    expect(items).toHaveLength(1);
+    expect(items[0]).toHaveTextContent(visitLog.title);
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
@@ -148,7 +151,13 @@ describe('VisitLogList', () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    const results = within(
+      screen.getByRole('region', { name: 'Visit log results' }),
+    );
+    const pagination = results.getByRole('navigation');
+    expect(results.getByRole('list')).not.toContainElement(pagination);
+
+    fireEvent.click(within(pagination).getByRole('button', { name: 'Next' }));
 
     expect(screen.getByText('Page 1 of 2')).toBeInTheDocument();
     expect(handlePageChange).toHaveBeenCalledWith(2);
