@@ -11,6 +11,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@shared-ui/core';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { VisitLog } from '../types/visitLog';
 import { formatVisitLogVisitedAt } from '../utils/formatVisitLogVisitedAt';
@@ -39,12 +40,13 @@ const VisitLogCard = ({
   onPrefetchDetails,
 }: VisitLogCardProps) => {
   const { i18n, t } = useTranslation();
+  const titleId = useId();
   const handlePrefetchDetails = () => {
     onPrefetchDetails(log.id);
   };
 
   return (
-    <Card className="overflow-hidden">
+    <Card aria-labelledby={titleId} className="overflow-hidden" role="article">
       <CardHeader className="gap-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-2">
@@ -65,7 +67,9 @@ const VisitLogCard = ({
                 <Badge>{t('visitLogs.detail.pinned')}</Badge>
               ) : null}
             </div>
-            <CardTitle className="text-xl">{log.title}</CardTitle>
+            <CardTitle id={titleId} className="text-xl">
+              {log.title}
+            </CardTitle>
           </div>
 
           <DropdownMenu>
