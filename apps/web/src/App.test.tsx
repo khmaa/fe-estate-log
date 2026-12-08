@@ -21,14 +21,7 @@ const renderApp = (route = '/') => {
 };
 
 const openVisitLogDetails = async (title: string) => {
-  const titleElement = await screen.findByText(title);
-  const card =
-    titleElement.closest('[class*="rounded-[28px]"]') ??
-    titleElement.closest('div');
-
-  if (!(card instanceof HTMLElement)) {
-    throw new Error(`Could not find a visit log card for "${title}"`);
-  }
+  const card = await screen.findByRole('article', { name: title });
 
   fireEvent.click(
     within(card).getByRole('button', { name: `Review note for ${title}` }),
