@@ -25,7 +25,7 @@ describe('Card', () => {
     );
 
     expect(
-      screen.getByRole('heading', { name: 'Project settings' }),
+      screen.getByRole('heading', { name: 'Project settings', level: 2 }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
@@ -34,6 +34,14 @@ describe('Card', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('Body content')).toBeInTheDocument();
     expect(screen.getByText('Footer actions')).toBeInTheDocument();
+  });
+
+  it('renders the requested heading level with the existing title styles', () => {
+    render(<CardTitle as="h1">Workspace</CardTitle>);
+
+    expect(
+      screen.getByRole('heading', { name: 'Workspace', level: 1 }),
+    ).toHaveClass('text-3xl', 'font-semibold');
   });
 
   it('applies className to the card container', () => {
