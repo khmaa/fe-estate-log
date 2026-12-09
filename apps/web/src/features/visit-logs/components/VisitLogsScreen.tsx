@@ -116,7 +116,7 @@ const VisitLogsScreen = ({
             </div>
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="space-y-2">
-                <CardTitle id="visit-logs-workspace-title">
+                <CardTitle as="h1" id="visit-logs-workspace-title">
                   {t('visitLogs.page.title')}
                 </CardTitle>
                 <CardDescription className="max-w-3xl">

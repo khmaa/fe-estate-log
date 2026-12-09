@@ -107,7 +107,9 @@ const VisitLogDetailScreen = ({
               propertyType={log.propertyType}
               status={log.status}
             />
-            <CardTitle id="visit-log-detail-title">{log.title}</CardTitle>
+            <CardTitle as="h1" id="visit-log-detail-title">
+              {log.title}
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-sm leading-7 text-muted-foreground">

@@ -3,7 +3,9 @@ import { cn } from '../utils/cn';
 
 type CardProps = React.HTMLAttributes<HTMLDivElement>;
 type CardHeaderProps = React.HTMLAttributes<HTMLDivElement>;
-type CardTitleProps = React.HTMLAttributes<HTMLHeadingElement>;
+type CardTitleProps = React.HTMLAttributes<HTMLHeadingElement> & {
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+};
 type CardDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
 type CardContentProps = React.HTMLAttributes<HTMLDivElement>;
 type CardFooterProps = React.HTMLAttributes<HTMLDivElement>;
@@ -24,9 +26,13 @@ const CardHeader = ({ className, ...props }: CardHeaderProps) => {
   return <div {...props} className={cn('flex flex-col gap-3', className)} />;
 };
 
-const CardTitle = ({ className, ...props }: CardTitleProps) => {
+const CardTitle = ({
+  as: Heading = 'h2',
+  className,
+  ...props
+}: CardTitleProps) => {
   return (
-    <h2
+    <Heading
       {...props}
       className={cn(
         'text-3xl font-semibold tracking-tight text-foreground',

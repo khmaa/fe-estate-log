@@ -54,6 +54,7 @@ describe('VisitLogDetailScreen', () => {
 
     expect(
       screen.getByRole('heading', {
+        level: 1,
         name: 'Samsung-dong river-view apartment',
       }),
     ).toBeInTheDocument();

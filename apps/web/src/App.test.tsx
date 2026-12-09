@@ -37,7 +37,10 @@ describe('App', () => {
     renderApp();
 
     expect(
-      await screen.findByRole('heading', { name: 'Visit logs workspace' }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Visit logs workspace',
+      }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('main', { name: 'Visit logs workspace' }),
@@ -48,7 +51,10 @@ describe('App', () => {
       screen.getByRole('button', { name: 'Create visit log' }),
     ).toBeInTheDocument();
     expect(
-      await screen.findByText('삼성동 한강뷰 아파트 재방문'),
+      await screen.findByRole('heading', {
+        level: 2,
+        name: '삼성동 한강뷰 아파트 재방문',
+      }),
     ).toBeInTheDocument();
   });
 
