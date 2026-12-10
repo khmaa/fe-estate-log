@@ -37,7 +37,10 @@ describe('RouteErrorPage', () => {
     ]);
 
     expect(
-      await screen.findByRole('heading', { name: 'Route failed to render' }),
+      await screen.findByRole('heading', {
+        name: 'Route failed to render',
+        level: 1,
+      }),
     ).toBeInTheDocument();
     expect(screen.getByText(/^503$/)).toBeInTheDocument();
     expect(
@@ -66,7 +69,10 @@ describe('RouteErrorPage', () => {
     ]);
 
     expect(
-      await screen.findByRole('heading', { name: 'Route failed to render' }),
+      await screen.findByRole('heading', {
+        name: 'Route failed to render',
+        level: 1,
+      }),
     ).toBeInTheDocument();
     expect(screen.getByText(/^500$/)).toBeInTheDocument();
     expect(
