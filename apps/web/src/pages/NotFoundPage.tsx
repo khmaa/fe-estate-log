@@ -20,7 +20,7 @@ const NotFoundPage = () => {
               <Badge variant="warning">404</Badge>
               <Badge variant="secondary">{t('notFound.badge')}</Badge>
             </div>
-            <CardTitle>{t('notFound.title')}</CardTitle>
+            <CardTitle as="h1">{t('notFound.title')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-sm leading-6 text-muted-foreground">

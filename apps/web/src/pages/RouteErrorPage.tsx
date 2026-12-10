@@ -29,7 +29,7 @@ const RouteErrorPage = () => {
               <Badge variant="warning">{status}</Badge>
               <Badge variant="secondary">{t('routeError.badge')}</Badge>
             </div>
-            <CardTitle>{t('routeError.title')}</CardTitle>
+            <CardTitle as="h1">{t('routeError.title')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-sm leading-6 text-muted-foreground">

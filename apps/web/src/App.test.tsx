@@ -195,7 +195,16 @@ describe('App', () => {
     renderApp('/showcase');
 
     expect(
-      await screen.findByRole('heading', { name: 'Shared UI Showcase' }),
+      await screen.findByRole('heading', {
+        name: 'Shared UI Showcase',
+        level: 1,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: 'Text and field primitives',
+        level: 2,
+      }),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Showcase' })).toHaveAttribute(
       'aria-current',
@@ -272,7 +281,7 @@ describe('App', () => {
     renderApp('/missing-route');
 
     expect(
-      await screen.findByRole('heading', { name: 'Page not found' }),
+      await screen.findByRole('heading', { name: 'Page not found', level: 1 }),
     ).toBeInTheDocument();
     expect(document.title).toBe('Page not found | fe-estate-log');
     expect(

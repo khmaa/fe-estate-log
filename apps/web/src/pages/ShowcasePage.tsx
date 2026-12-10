@@ -95,7 +95,7 @@ const ShowcaseContent = () => {
               <Badge variant="secondary">{t('showcase.badges.preview')}</Badge>
               <Badge variant="success">{t('showcase.badges.components')}</Badge>
             </div>
-            <CardTitle>{t('showcase.hero.title')}</CardTitle>
+            <CardTitle as="h1">{t('showcase.hero.title')}</CardTitle>
             <CardDescription className="max-w-3xl">
               {t('showcase.hero.description')}
             </CardDescription>
