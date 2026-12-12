@@ -2,6 +2,7 @@ import type React from 'react';
 import { cn } from '../utils/cn';
 import { Badge } from './Badge';
 import { Button } from './Button';
+import type { CardTitleProps } from './Card';
 import {
   Card,
   CardContent,
@@ -16,6 +17,7 @@ type EmptyStateProps = React.HTMLAttributes<HTMLDivElement> & {
   badge?: string;
   description: string;
   title: string;
+  titleAs?: CardTitleProps['as'];
 };
 
 const EmptyState = ({
@@ -24,6 +26,7 @@ const EmptyState = ({
   className,
   description,
   title,
+  titleAs,
   ...props
 }: EmptyStateProps) => {
   return (
@@ -33,7 +36,7 @@ const EmptyState = ({
     >
       <CardHeader className="max-w-2xl">
         {badge ? <Badge variant="secondary">{badge}</Badge> : null}
-        <CardTitle>{title}</CardTitle>
+        <CardTitle as={titleAs}>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       {action ? (

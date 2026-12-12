@@ -12,7 +12,7 @@ describe('EmptyState', () => {
     );
 
     expect(
-      screen.getByRole('heading', { name: 'No saved notes' }),
+      screen.getByRole('heading', { name: 'No saved notes', level: 2 }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
@@ -32,6 +32,20 @@ describe('EmptyState', () => {
 
     expect(
       screen.getByRole('button', { name: 'Reset filters' }),
+    ).toBeInTheDocument();
+  });
+
+  it('supports a page-level title', () => {
+    render(
+      <EmptyState
+        titleAs="h1"
+        title="Record not found"
+        description="Return to the list."
+      />,
+    );
+
+    expect(
+      screen.getByRole('heading', { name: 'Record not found', level: 1 }),
     ).toBeInTheDocument();
   });
 

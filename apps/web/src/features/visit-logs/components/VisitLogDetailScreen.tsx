@@ -48,6 +48,7 @@ const VisitLogDetailScreen = ({
       >
         <section className="mx-auto max-w-4xl">
           <EmptyState
+            titleAs="h1"
             badge={t('visitLogs.detail.error.badge')}
             title={t('visitLogs.detail.error.title')}
             description={t('visitLogs.detail.error.description')}
@@ -70,6 +71,7 @@ const VisitLogDetailScreen = ({
       >
         <section className="mx-auto max-w-4xl">
           <EmptyState
+            titleAs="h1"
             badge={t('visitLogs.detail.empty.badge')}
             title={t('visitLogs.detail.empty.title')}
             description={t('visitLogs.detail.empty.description')}
