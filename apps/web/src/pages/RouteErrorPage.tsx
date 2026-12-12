@@ -21,7 +21,10 @@ const RouteErrorPage = () => {
     : t('routeError.description');
 
   return (
-    <main className="min-h-screen px-6 py-16">
+    <main
+      aria-labelledby="route-error-page-title"
+      className="min-h-screen px-6 py-16"
+    >
       <section className="mx-auto flex max-w-3xl flex-col gap-8">
         <Card className="overflow-hidden">
           <CardHeader className="gap-4">
@@ -29,7 +32,9 @@ const RouteErrorPage = () => {
               <Badge variant="warning">{status}</Badge>
               <Badge variant="secondary">{t('routeError.badge')}</Badge>
             </div>
-            <CardTitle as="h1">{t('routeError.title')}</CardTitle>
+            <CardTitle as="h1" id="route-error-page-title">
+              {t('routeError.title')}
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-sm leading-6 text-muted-foreground">

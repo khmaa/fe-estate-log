@@ -86,7 +86,10 @@ const ShowcaseContent = () => {
   const propertyOptions = getPropertyOptions(t);
 
   return (
-    <main className="min-h-screen px-6 py-16">
+    <main
+      aria-labelledby="showcase-page-title"
+      className="min-h-screen px-6 py-16"
+    >
       <section className="mx-auto flex max-w-6xl flex-col gap-8">
         <Card className="overflow-hidden">
           <CardHeader className="gap-4">
@@ -95,7 +98,9 @@ const ShowcaseContent = () => {
               <Badge variant="secondary">{t('showcase.badges.preview')}</Badge>
               <Badge variant="success">{t('showcase.badges.components')}</Badge>
             </div>
-            <CardTitle as="h1">{t('showcase.hero.title')}</CardTitle>
+            <CardTitle as="h1" id="showcase-page-title">
+              {t('showcase.hero.title')}
+            </CardTitle>
             <CardDescription className="max-w-3xl">
               {t('showcase.hero.description')}
             </CardDescription>
