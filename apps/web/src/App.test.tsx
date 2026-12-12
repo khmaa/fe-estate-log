@@ -206,6 +206,9 @@ describe('App', () => {
         level: 2,
       }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('main', { name: 'Shared UI Showcase' }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Showcase' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -284,6 +287,9 @@ describe('App', () => {
       await screen.findByRole('heading', { name: 'Page not found', level: 1 }),
     ).toBeInTheDocument();
     expect(document.title).toBe('Page not found | fe-estate-log');
+    expect(
+      screen.getByRole('main', { name: 'Page not found' }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: 'Go to visit logs' }),
     ).toHaveAttribute('href', '/visit-logs');

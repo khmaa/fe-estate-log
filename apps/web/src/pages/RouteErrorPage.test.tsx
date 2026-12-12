@@ -76,6 +76,9 @@ describe('RouteErrorPage', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/^500$/)).toBeInTheDocument();
     expect(
+      screen.getByRole('main', { name: 'Route failed to render' }),
+    ).toBeInTheDocument();
+    expect(
       screen.getByText(
         'The current route failed before the page could render normally. Return to a stable page and try again.',
       ),
