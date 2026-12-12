@@ -81,7 +81,9 @@ describe('VisitLogDetailScreen', () => {
       />,
     );
 
-    expect(screen.getByText('Visit log not found')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Visit log not found', level: 1 }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('main', { name: 'Visit log not found' }),
     ).toBeInTheDocument();
@@ -104,7 +106,10 @@ describe('VisitLogDetailScreen', () => {
     );
 
     expect(
-      screen.getByText('Failed to load the visit log'),
+      screen.getByRole('heading', {
+        name: 'Failed to load the visit log',
+        level: 1,
+      }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('main', { name: 'Failed to load the visit log' }),
