@@ -297,6 +297,13 @@ describe('App', () => {
       'href',
       '/showcase',
     );
+    for (const name of ['Go to visit logs', 'Open showcase']) {
+      expect(screen.getByRole('link', { name })).toHaveClass(
+        'focus-visible:outline',
+        'focus-visible:outline-focus',
+        'motion-reduce:transition-none',
+      );
+    }
   });
 
   it('opens the create dialog and shows a toast after creating a draft', async () => {
