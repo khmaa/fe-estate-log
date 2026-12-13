@@ -86,5 +86,12 @@ describe('RouteErrorPage', () => {
     expect(
       screen.getByRole('link', { name: 'Go to visit logs' }),
     ).toHaveAttribute('href', '/visit-logs');
+    for (const name of ['Go to visit logs', 'Open showcase']) {
+      expect(screen.getByRole('link', { name })).toHaveClass(
+        'focus-visible:outline',
+        'focus-visible:outline-focus',
+        'motion-reduce:transition-none',
+      );
+    }
   });
 });
