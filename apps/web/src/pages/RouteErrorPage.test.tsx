@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import {
   createMemoryRouter,
   RouterProvider,
@@ -83,11 +83,14 @@ describe('RouteErrorPage', () => {
         'The current route failed before the page could render normally. Return to a stable page and try again.',
       ),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'Go to visit logs' }),
-    ).toHaveAttribute('href', '/visit-logs');
-    for (const name of ['Go to visit logs', 'Open showcase']) {
-      expect(screen.getByRole('link', { name })).toHaveClass(
+    const recovery = screen.getByRole('navigation', { name: 'Error recovery' });
+    for (const [name, href] of [
+      ['Go to visit logs', '/visit-logs'],
+      ['Open showcase', '/showcase'],
+    ]) {
+      const link = within(recovery).getByRole('link', { name });
+      expect(link).toHaveAttribute('href', href);
+      expect(link).toHaveClass(
         'focus-visible:outline',
         'focus-visible:outline-focus',
         'motion-reduce:transition-none',

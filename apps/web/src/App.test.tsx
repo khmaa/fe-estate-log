@@ -297,13 +297,22 @@ describe('App', () => {
       'href',
       '/showcase',
     );
+    const recovery = screen.getByRole('navigation', { name: 'Error recovery' });
     for (const name of ['Go to visit logs', 'Open showcase']) {
-      expect(screen.getByRole('link', { name })).toHaveClass(
+      expect(within(recovery).getByRole('link', { name })).toHaveClass(
         'focus-visible:outline',
         'focus-visible:outline-focus',
         'motion-reduce:transition-none',
       );
     }
+
+    fireEvent.click(screen.getByRole('button', { name: 'KO' }));
+    const koreanRecovery = await screen.findByRole('navigation', {
+      name: '오류 복구',
+    });
+    expect(
+      within(koreanRecovery).getByRole('link', { name: '임장 기록으로 이동' }),
+    ).toHaveAttribute('href', '/visit-logs');
   });
 
   it('opens the create dialog and shows a toast after creating a draft', async () => {
