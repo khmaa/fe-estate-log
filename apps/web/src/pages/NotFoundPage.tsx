@@ -6,14 +6,15 @@ import {
   CardTitle,
 } from '@shared-ui/core';
 import { useTranslation } from 'react-i18next';
+import { ErrorPageMain } from '../app/components/ErrorPageMain';
 import { ErrorRecoveryNavigation } from '../app/components/ErrorRecoveryNavigation';
 
 const NotFoundPage = () => {
   const { t } = useTranslation();
 
   return (
-    <main
-      aria-labelledby="not-found-page-title"
+    <ErrorPageMain
+      labelledBy="not-found-page-title"
       className="min-h-[calc(100vh-89px)] px-6 py-16"
     >
       <section className="mx-auto flex max-w-3xl flex-col gap-8">
@@ -35,7 +36,7 @@ const NotFoundPage = () => {
           </CardContent>
         </Card>
       </section>
-    </main>
+    </ErrorPageMain>
   );
 };
 

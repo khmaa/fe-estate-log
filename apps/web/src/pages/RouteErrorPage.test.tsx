@@ -75,9 +75,9 @@ describe('RouteErrorPage', () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByText(/^500$/)).toBeInTheDocument();
-    expect(
-      screen.getByRole('main', { name: 'Route failed to render' }),
-    ).toBeInTheDocument();
+    const main = screen.getByRole('main', { name: 'Route failed to render' });
+    expect(main).toHaveFocus();
+    expect(main).toHaveAttribute('tabindex', '-1');
     expect(
       screen.getByText(
         'The current route failed before the page could render normally. Return to a stable page and try again.',

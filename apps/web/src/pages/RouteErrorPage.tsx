@@ -7,6 +7,7 @@ import {
 } from '@shared-ui/core';
 import { useTranslation } from 'react-i18next';
 import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { ErrorPageMain } from '../app/components/ErrorPageMain';
 import { ErrorRecoveryNavigation } from '../app/components/ErrorRecoveryNavigation';
 
 const RouteErrorPage = () => {
@@ -22,8 +23,8 @@ const RouteErrorPage = () => {
     : t('routeError.description');
 
   return (
-    <main
-      aria-labelledby="route-error-page-title"
+    <ErrorPageMain
+      labelledBy="route-error-page-title"
       className="min-h-screen px-6 py-16"
     >
       <section className="mx-auto flex max-w-3xl flex-col gap-8">
@@ -45,7 +46,7 @@ const RouteErrorPage = () => {
           </CardContent>
         </Card>
       </section>
-    </main>
+    </ErrorPageMain>
   );
 };
 
