@@ -287,9 +287,9 @@ describe('App', () => {
       await screen.findByRole('heading', { name: 'Page not found', level: 1 }),
     ).toBeInTheDocument();
     expect(document.title).toBe('Page not found | fe-estate-log');
-    expect(
-      screen.getByRole('main', { name: 'Page not found' }),
-    ).toBeInTheDocument();
+    const main = screen.getByRole('main', { name: 'Page not found' });
+    expect(main).toHaveFocus();
+    expect(main).toHaveAttribute('tabindex', '-1');
     expect(
       screen.getByRole('link', { name: 'Go to visit logs' }),
     ).toHaveAttribute('href', '/visit-logs');
@@ -306,10 +306,13 @@ describe('App', () => {
       );
     }
 
-    fireEvent.click(screen.getByRole('button', { name: 'KO' }));
+    const koreanButton = screen.getByRole('button', { name: 'KO' });
+    koreanButton.focus();
+    fireEvent.click(koreanButton);
     const koreanRecovery = await screen.findByRole('navigation', {
       name: '오류 복구',
     });
+    expect(koreanButton).toHaveFocus();
     expect(
       within(koreanRecovery).getByRole('link', { name: '임장 기록으로 이동' }),
     ).toHaveAttribute('href', '/visit-logs');
