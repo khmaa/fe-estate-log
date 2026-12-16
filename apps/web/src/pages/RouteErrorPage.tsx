@@ -24,6 +24,7 @@ const RouteErrorPage = () => {
 
   return (
     <ErrorPageMain
+      describedBy="route-error-page-description"
       labelledBy="route-error-page-title"
       className="min-h-screen px-6 py-16"
     >
@@ -39,7 +40,10 @@ const RouteErrorPage = () => {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
-            <p className="text-sm leading-6 text-muted-foreground">
+            <p
+              id="route-error-page-description"
+              className="text-sm leading-6 text-muted-foreground"
+            >
               {description}
             </p>
             <ErrorRecoveryNavigation />

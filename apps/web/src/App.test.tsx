@@ -289,6 +289,9 @@ describe('App', () => {
     expect(document.title).toBe('Page not found | fe-estate-log');
     const main = screen.getByRole('main', { name: 'Page not found' });
     expect(main).toHaveFocus();
+    expect(main).toHaveAccessibleDescription(
+      'The route you requested is not available in the current web workspace. Use the primary navigation or go back to the visit logs page.',
+    );
     expect(main).toHaveAttribute('tabindex', '-1');
     expect(
       screen.getByRole('link', { name: 'Go to visit logs' }),
@@ -313,6 +316,9 @@ describe('App', () => {
       name: '오류 복구',
     });
     expect(koreanButton).toHaveFocus();
+    expect(main).toHaveAccessibleDescription(
+      '요청한 경로는 현재 웹 워크스페이스에 없습니다. 상단 네비게이션을 사용하거나 임장 기록 페이지로 돌아가세요.',
+    );
     expect(
       within(koreanRecovery).getByRole('link', { name: '임장 기록으로 이동' }),
     ).toHaveAttribute('href', '/visit-logs');

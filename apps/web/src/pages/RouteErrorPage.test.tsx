@@ -44,10 +44,10 @@ describe('RouteErrorPage', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/^503$/)).toBeInTheDocument();
     expect(
-      screen.getByText(
-        'The route returned 503 Service Unavailable before the page could render normally. Return to a stable page and try again.',
-      ),
-    ).toBeInTheDocument();
+      screen.getByRole('main', { name: 'Route failed to render' }),
+    ).toHaveAccessibleDescription(
+      'The route returned 503 Service Unavailable before the page could render normally. Return to a stable page and try again.',
+    );
   });
 
   it('renders a generic route error fallback', async () => {
@@ -78,11 +78,9 @@ describe('RouteErrorPage', () => {
     const main = screen.getByRole('main', { name: 'Route failed to render' });
     expect(main).toHaveFocus();
     expect(main).toHaveAttribute('tabindex', '-1');
-    expect(
-      screen.getByText(
-        'The current route failed before the page could render normally. Return to a stable page and try again.',
-      ),
-    ).toBeInTheDocument();
+    expect(main).toHaveAccessibleDescription(
+      'The current route failed before the page could render normally. Return to a stable page and try again.',
+    );
     const recovery = screen.getByRole('navigation', { name: 'Error recovery' });
     for (const [name, href] of [
       ['Go to visit logs', '/visit-logs'],
