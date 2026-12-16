@@ -14,6 +14,7 @@ const NotFoundPage = () => {
 
   return (
     <ErrorPageMain
+      describedBy="not-found-page-description"
       labelledBy="not-found-page-title"
       className="min-h-[calc(100vh-89px)] px-6 py-16"
     >
@@ -29,7 +30,10 @@ const NotFoundPage = () => {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
-            <p className="text-sm leading-6 text-muted-foreground">
+            <p
+              id="not-found-page-description"
+              className="text-sm leading-6 text-muted-foreground"
+            >
               {t('notFound.description')}
             </p>
             <ErrorRecoveryNavigation />
