@@ -142,8 +142,12 @@
       "empty": {
         "badge": "No results",
         "title": "Nothing matched your filters",
-        "description": "Try widening the current filters or create a fresh visit log to start a new review thread.",
+        "description": "Clear the current filters to see all visit logs.",
         "action": "Create a visit log"
+      },
+      "noRecords": {
+        "title": "No visit logs yet",
+        "description": "Create your first visit log to start tracking your property visits."
       }
     },
     "pagination": {

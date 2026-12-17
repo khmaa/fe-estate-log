@@ -172,6 +172,11 @@ const VisitLogsScreen = ({
           onOpenDetails={onOpenDetails}
           onPrefetchDetails={onPrefetchDetails}
           onPageChange={onPageChange}
+          onResetResultFilters={
+            filters.query.trim() || filters.pinnedOnly
+              ? onResetFilters
+              : undefined
+          }
           page={filters.page}
           pageSize={filters.pageSize}
           onRetry={onRetry}
