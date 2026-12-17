@@ -62,7 +62,7 @@ describe('VisitLogList', () => {
     );
 
     expect(
-      screen.getByRole('region', { name: 'Nothing matched your filters' }),
+      screen.getByRole('region', { name: 'No visit logs yet' }),
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Create a visit log' }));
 

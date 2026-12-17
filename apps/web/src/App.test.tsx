@@ -191,6 +191,23 @@ describe('App', () => {
     expect(window.location.search).toBe('');
   });
 
+  it('restores results from the filtered empty state', async () => {
+    renderApp('/visit-logs?query=no-matching-visit-log');
+
+    const empty = await screen.findByRole('region', {
+      name: 'Nothing matched your filters',
+    });
+    fireEvent.click(
+      within(empty).getByRole('button', { name: 'Reset filters' }),
+    );
+
+    expect(
+      await screen.findByRole('region', { name: 'Visit log results' }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Search visit logs')).toHaveValue('');
+    expect(window.location.search).toBe('');
+  });
+
   it('renders the showcase page on the showcase route', async () => {
     renderApp('/showcase');
 

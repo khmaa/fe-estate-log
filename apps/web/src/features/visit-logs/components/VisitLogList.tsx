@@ -14,6 +14,7 @@ type VisitLogListProps = {
   onOpenDetails: (visitLogId: string) => void;
   onPrefetchDetails: (visitLogId: string) => void;
   onPageChange: (page: number) => void;
+  onResetResultFilters?: () => void;
   onRetry: () => void;
   page: number;
   pageSize: number;
@@ -30,6 +31,7 @@ const VisitLogList = ({
   onOpenDetails,
   onPrefetchDetails,
   onPageChange,
+  onResetResultFilters,
   onRetry,
   page,
   pageSize,
@@ -60,16 +62,28 @@ const VisitLogList = ({
   }
 
   if (logs.length === 0) {
+    const title = onResetResultFilters
+      ? t('visitLogs.list.empty.title')
+      : t('visitLogs.list.noRecords.title');
+
     return (
       <EmptyState
-        aria-label={t('visitLogs.list.empty.title')}
-        badge={t('visitLogs.list.empty.badge')}
-        title={t('visitLogs.list.empty.title')}
-        description={t('visitLogs.list.empty.description')}
+        aria-label={title}
+        badge={
+          onResetResultFilters ? t('visitLogs.list.empty.badge') : undefined
+        }
+        title={title}
+        description={
+          onResetResultFilters
+            ? t('visitLogs.list.empty.description')
+            : t('visitLogs.list.noRecords.description')
+        }
         role="region"
         action={
-          <EmptyStateAction onClick={onCreateFirstLog}>
-            {t('visitLogs.list.empty.action')}
+          <EmptyStateAction onClick={onResetResultFilters ?? onCreateFirstLog}>
+            {onResetResultFilters
+              ? t('visitLogs.filters.reset')
+              : t('visitLogs.list.empty.action')}
           </EmptyStateAction>
         }
       />
