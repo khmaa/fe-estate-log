@@ -50,6 +50,11 @@ const useVisitLogFilters = () => {
     setPinnedOnly: (pinnedOnly: boolean) => updateSearchParams({ pinnedOnly }),
     setQuery: (query: string) => updateSearchParams({ query }),
     setSort: (sort: VisitLogSort) => updateSearchParams({ sort }),
+    showAll: () =>
+      updateSearchParams({
+        pinnedOnly: defaultVisitLogFilters.pinnedOnly,
+        sort: defaultVisitLogFilters.sort,
+      }),
   };
 };
 
