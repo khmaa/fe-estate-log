@@ -1,6 +1,7 @@
 import { render, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
+import type { useVisitLogFilters } from '../features/visit-logs/hooks/useVisitLogFilters';
 import { VisitLogsPage } from './VisitLogsPage';
 
 const setPage = vi.fn();
@@ -27,6 +28,7 @@ let lastVisitLogsScreenProps: {
 const resetFilters = vi.fn();
 const setPinnedOnly = vi.fn();
 const setSort = vi.fn();
+const showAll = vi.fn();
 
 vi.mock('@tanstack/react-query', async () => {
   const actual = await vi.importActual<typeof import('@tanstack/react-query')>(
@@ -42,7 +44,7 @@ vi.mock('@tanstack/react-query', async () => {
 });
 
 vi.mock('../features/visit-logs/hooks/useVisitLogFilters', () => ({
-  useVisitLogFilters: () => ({
+  useVisitLogFilters: (): ReturnType<typeof useVisitLogFilters> => ({
     filters: {
       page: 99,
       pageSize: 2,
@@ -62,6 +64,7 @@ vi.mock('../features/visit-logs/hooks/useVisitLogFilters', () => ({
     setPinnedOnly,
     setQuery: vi.fn(),
     setSort,
+    showAll,
   }),
 }));
 
@@ -263,6 +266,7 @@ describe('VisitLogsPage', () => {
     lastVisitLogsScreenProps = null;
     setPinnedOnly.mockClear();
     setSort.mockClear();
+    showAll.mockClear();
 
     render(
       <MemoryRouter initialEntries={['/visit-logs']}>
@@ -293,10 +297,11 @@ describe('VisitLogsPage', () => {
     };
 
     props.onQuickShowAll();
-    props.onQuickShowPinned();
+    expect(showAll).toHaveBeenCalledTimes(1);
+    expect(setPinnedOnly).not.toHaveBeenCalled();
+    expect(setSort).not.toHaveBeenCalled();
 
-    expect(setPinnedOnly).toHaveBeenNthCalledWith(1, false);
-    expect(setSort).toHaveBeenCalledWith('latest');
-    expect(setPinnedOnly).toHaveBeenNthCalledWith(2, true);
+    props.onQuickShowPinned();
+    expect(setPinnedOnly).toHaveBeenCalledExactlyOnceWith(true);
   });
 });
