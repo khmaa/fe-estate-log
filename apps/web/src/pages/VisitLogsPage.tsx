@@ -24,6 +24,7 @@ const VisitLogsPage = () => {
     setPinnedOnly,
     setQuery,
     setSort,
+    showAll,
   } = useVisitLogFilters();
   const query = useVisitLogs(filters);
 
@@ -63,10 +64,7 @@ const VisitLogsPage = () => {
       onPageSizeChange={setPageSize}
       onPinnedOnlyChange={setPinnedOnly}
       onQueryChange={setQuery}
-      onQuickShowAll={() => {
-        setPinnedOnly(false);
-        setSort('latest');
-      }}
+      onQuickShowAll={showAll}
       onQuickShowPinned={() => setPinnedOnly(true)}
       onResetFilters={resetFilters}
       onRetry={() => {

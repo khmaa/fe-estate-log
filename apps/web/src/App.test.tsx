@@ -191,6 +191,36 @@ describe('App', () => {
     expect(window.location.search).toBe('');
   });
 
+  it('clears pinned-only and sort together with the All quick filter', async () => {
+    const searchParams = new URLSearchParams({
+      query: '성수',
+      pinned: 'true',
+      sort: 'district',
+      pageSize: '5',
+    });
+    renderApp(`/visit-logs?${searchParams}`);
+
+    expect(
+      await screen.findByRole('region', {
+        name: 'Nothing matched your filters',
+      }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'All' }));
+
+    const updatedParams = new URLSearchParams(window.location.search);
+    expect(updatedParams.has('pinned')).toBe(false);
+    expect(updatedParams.has('sort')).toBe(false);
+    expect(updatedParams.get('query')).toBe('성수');
+    expect(updatedParams.get('pageSize')).toBe('5');
+    expect(
+      screen.getByRole('button', { name: 'All', pressed: true }),
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByRole('article', { name: '성수 복합용도 오피스 층' }),
+    ).toBeInTheDocument();
+  });
+
   it('restores results from the filtered empty state', async () => {
     renderApp('/visit-logs?query=no-matching-visit-log');
 
