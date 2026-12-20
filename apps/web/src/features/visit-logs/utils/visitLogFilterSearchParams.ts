@@ -18,17 +18,20 @@ type VisitLogFilterUpdates = {
 
 const parseVisitLogFilters = (
   searchParams: URLSearchParams,
-): VisitLogFilters => ({
-  page: Math.max(
-    defaultVisitLogFilters.page,
-    Number(searchParams.get('page') ?? String(defaultVisitLogFilters.page)) ||
-      defaultVisitLogFilters.page,
-  ),
-  pageSize: getVisitLogPageSize(searchParams.get('pageSize')),
-  pinnedOnly: searchParams.get('pinned') === 'true',
-  query: searchParams.get('query') ?? defaultVisitLogFilters.query,
-  sort: getVisitLogSort(searchParams.get('sort')),
-});
+): VisitLogFilters => {
+  const page = Number(searchParams.get('page'));
+
+  return {
+    page:
+      Number.isSafeInteger(page) && page >= defaultVisitLogFilters.page
+        ? page
+        : defaultVisitLogFilters.page,
+    pageSize: getVisitLogPageSize(searchParams.get('pageSize')),
+    pinnedOnly: searchParams.get('pinned') === 'true',
+    query: searchParams.get('query') ?? defaultVisitLogFilters.query,
+    sort: getVisitLogSort(searchParams.get('sort')),
+  };
+};
 
 const buildVisitLogSearchParams = (
   currentSearchParams: URLSearchParams,
