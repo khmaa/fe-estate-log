@@ -37,6 +37,17 @@ describe('visitLogFilterSearchParams', () => {
     expect(result.toString()).toBe('query=mapo');
   });
 
+  it.each(['2.5', 'Infinity', '9007199254740992', '-2', 'invalid'])(
+    'falls back to page one for an invalid page value: %s',
+    (page) => {
+      expect(parseVisitLogFilters(new URLSearchParams({ page })).page).toBe(1);
+    },
+  );
+
+  it('parses a valid page number', () => {
+    expect(parseVisitLogFilters(new URLSearchParams('page=2')).page).toBe(2);
+  });
+
   it('resets the page when query, sort, pinned, or page size changes', () => {
     expect(
       buildVisitLogSearchParams(new URLSearchParams('page=3'), {
