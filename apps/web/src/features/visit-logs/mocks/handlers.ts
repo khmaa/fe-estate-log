@@ -6,30 +6,13 @@ import type {
   VisitLogFilters,
   VisitLogListResponse,
 } from '../types/visitLog';
+import { parseVisitLogFilters } from '../utils/visitLogFilterSearchParams';
 import {
   appendVisitLogMock,
   listVisitLogsMock,
   removeVisitLogMock,
   updateVisitLogMock,
 } from './visitLogs.data';
-
-const getVisitLogFilters = (requestUrl: string): VisitLogFilters => {
-  const url = new URL(requestUrl);
-  const rawPage = Number(url.searchParams.get('page') ?? '1');
-  const rawPageSize = Number(url.searchParams.get('pageSize') ?? '2');
-
-  return {
-    page: Number.isFinite(rawPage) && rawPage > 0 ? Math.floor(rawPage) : 1,
-    pageSize: rawPageSize === 5 || rawPageSize === 10 ? rawPageSize : 2,
-    pinnedOnly: url.searchParams.get('pinned') === 'true',
-    query: url.searchParams.get('query') ?? '',
-    sort:
-      url.searchParams.get('sort') === 'oldest' ||
-      url.searchParams.get('sort') === 'district'
-        ? (url.searchParams.get('sort') as VisitLogFilters['sort'])
-        : 'latest',
-  };
-};
 
 const applyVisitLogFilters = (logs: VisitLog[], filters: VisitLogFilters) => {
   const normalizedQuery = filters.query.trim().toLowerCase();
@@ -95,7 +78,7 @@ const visitLogsHandlers = [
       setTimeout(resolve, 120);
     });
 
-    const filters = getVisitLogFilters(request.url);
+    const filters = parseVisitLogFilters(new URL(request.url).searchParams);
 
     return HttpResponse.json(
       paginateVisitLogs(

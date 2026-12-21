@@ -69,12 +69,29 @@ describe('visitLogsHandlers', () => {
     expect(visitLogs.totalPages).toBe(1);
   });
 
-  it('falls back to page 1 for invalid page params', async () => {
-    const response = await fetch('/api/visit-logs?page=invalid');
+  it.each(['invalid', '2.5', '0.5', 'Infinity', '9007199254740992'])(
+    'falls back to page 1 for an invalid page param: %s',
+    async (page) => {
+      const response = await fetch(`/api/visit-logs?page=${page}`);
+      const visitLogs = await response.json();
+
+      expect(response.status).toBe(200);
+      expect(visitLogs.page).toBe(1);
+      expect(
+        visitLogs.items.map((visitLog: { id: string }) => visitLog.id),
+      ).toEqual(['visit-log-2', 'visit-log-1']);
+    },
+  );
+
+  it('clamps a valid page beyond the result range to the last page', async () => {
+    const response = await fetch('/api/visit-logs?page=99');
     const visitLogs = await response.json();
 
     expect(response.status).toBe(200);
-    expect(visitLogs.page).toBe(1);
+    expect(visitLogs.page).toBe(2);
+    expect(
+      visitLogs.items.map((visitLog: { id: string }) => visitLog.id),
+    ).toEqual(['visit-log-3']);
   });
 
   it('falls back to the default page size for invalid pageSize params', async () => {
