@@ -547,14 +547,32 @@ describe('App', () => {
     expect(document.title).toBe('연남동 부티크 상가 코너 | fe-estate-log');
   });
 
-  it('starts on the first page when the URL contains a fractional page', async () => {
-    renderApp('/visit-logs?page=2.5&sort=oldest');
+  it.each(['page=2.5', 'page=1', 'page=1&page=2'])(
+    'normalizes first-page URL params while preserving other filters: %s',
+    async (pageParams) => {
+      renderApp(`/visit-logs?${pageParams}&sort=oldest`);
+
+      const pagination = await screen.findByRole('navigation', {
+        name: 'Visit log pagination',
+      });
+      expect(within(pagination).getByText('Page 1 of 2')).toBeInTheDocument();
+      expect(screen.getByLabelText('Sort by')).toHaveValue('oldest');
+      expect(window.location.search).toBe('?sort=oldest');
+    },
+  );
+
+  it('keeps the last available page in the URL when the requested page exceeds the range', async () => {
+    renderApp('/visit-logs?page=99&sort=oldest');
 
     const pagination = await screen.findByRole('navigation', {
       name: 'Visit log pagination',
     });
-    expect(within(pagination).getByText('Page 1 of 2')).toBeInTheDocument();
-    expect(screen.getByLabelText('Sort by')).toHaveValue('oldest');
+    expect(within(pagination).getByText('Page 2 of 2')).toBeInTheDocument();
+    await waitFor(() => {
+      const params = new URLSearchParams(window.location.search);
+      expect(params.getAll('page')).toEqual(['2']);
+      expect(params.get('sort')).toBe('oldest');
+    });
   });
 
   it('moves between visit log pages through the pagination controls', async () => {

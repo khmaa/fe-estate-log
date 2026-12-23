@@ -5,6 +5,7 @@ import { VisitLogsScreen } from '../features/visit-logs/components/VisitLogsScre
 import { prefetchVisitLogDetail } from '../features/visit-logs/hooks/useVisitLogDetail';
 import { useVisitLogFilters } from '../features/visit-logs/hooks/useVisitLogFilters';
 import { useVisitLogs } from '../features/visit-logs/hooks/useVisitLogs';
+import { isDefaultVisitLogPage } from '../features/visit-logs/utils/visitLogFilters';
 
 const VisitLogsPage = () => {
   const queryClient = useQueryClient();
@@ -27,12 +28,18 @@ const VisitLogsPage = () => {
     showAll,
   } = useVisitLogFilters();
   const query = useVisitLogs(filters);
+  const page = query.data?.page ?? filters.page;
 
   useEffect(() => {
-    if (query.data && query.data.page !== filters.page) {
-      setPage(query.data.page);
+    const [rawPage, duplicatePage] = new URLSearchParams(
+      location.search,
+    ).getAll('page');
+    const expectedPage = isDefaultVisitLogPage(page) ? undefined : String(page);
+
+    if (rawPage !== expectedPage || duplicatePage !== undefined) {
+      setPage(page);
     }
-  }, [filters.page, query.data, setPage]);
+  }, [location.search, page, setPage]);
 
   const handleOpenDetails = (visitLogId: string) => {
     navigate(`/visit-logs/${visitLogId}${location.search}`);
@@ -52,7 +59,7 @@ const VisitLogsPage = () => {
       isLoading={query.isLoading}
       filters={{
         ...filters,
-        page: query.data?.page ?? filters.page,
+        page,
       }}
       onClearPage={clearPage}
       onClearPageSize={clearPageSize}
