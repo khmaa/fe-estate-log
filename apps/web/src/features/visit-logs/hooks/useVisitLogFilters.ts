@@ -20,15 +20,18 @@ const useVisitLogFilters = () => {
 
   const hasActiveFilters = hasActiveVisitLogFilters(filters);
 
-  const updateSearchParams = (updates: {
-    page?: number;
-    pageSize?: number;
-    pinnedOnly?: boolean;
-    query?: string;
-    sort?: VisitLogSort;
-  }) => {
+  const updateSearchParams = (
+    updates: {
+      page?: number;
+      pageSize?: number;
+      pinnedOnly?: boolean;
+      query?: string;
+      sort?: VisitLogSort;
+    },
+    { replace = true } = {},
+  ) => {
     setSearchParams(buildVisitLogSearchParams(searchParams, updates), {
-      replace: true,
+      replace,
     });
   };
 
@@ -45,7 +48,8 @@ const useVisitLogFilters = () => {
     clearQuery: () =>
       updateSearchParams({ query: defaultVisitLogFilters.query }),
     clearSort: () => updateSearchParams({ sort: defaultVisitLogFilters.sort }),
-    setPage: (page: number) => updateSearchParams({ page }),
+    setPage: (page: number, { replace = false } = {}) =>
+      updateSearchParams({ page }, { replace }),
     setPageSize: (pageSize: number) => updateSearchParams({ pageSize }),
     setPinnedOnly: (pinnedOnly: boolean) => updateSearchParams({ pinnedOnly }),
     setQuery: (query: string) => updateSearchParams({ query }),

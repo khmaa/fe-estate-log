@@ -564,14 +564,14 @@ describe('App', () => {
   it('keeps the last available page in the URL when the requested page exceeds the range', async () => {
     renderApp('/visit-logs?page=99&sort=oldest');
 
-    const pagination = await screen.findByRole('navigation', {
-      name: 'Visit log pagination',
-    });
-    expect(within(pagination).getByText('Page 2 of 2')).toBeInTheDocument();
     await waitFor(() => {
       const params = new URLSearchParams(window.location.search);
       expect(params.getAll('page')).toEqual(['2']);
       expect(params.get('sort')).toBe('oldest');
+      const pagination = screen.getByRole('navigation', {
+        name: 'Visit log pagination',
+      });
+      expect(within(pagination).getByText('Page 2 of 2')).toBeInTheDocument();
     });
   });
 
@@ -589,6 +589,16 @@ describe('App', () => {
       await screen.findByText('연남동 부티크 상가 코너'),
     ).toBeInTheDocument();
     expect(screen.getByText('Page 2 of 2')).toBeInTheDocument();
+
+    window.history.back();
+
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
+    expect(window.location.search).toBe('');
+
+    window.history.forward();
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    expect(window.location.search).toBe('?page=2');
   });
 
   it('updates the page size and resets the current page', async () => {

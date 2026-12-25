@@ -111,7 +111,7 @@ describe('VisitLogsPage', () => {
     );
 
     await waitFor(() => {
-      expect(setPage).toHaveBeenCalledWith(2);
+      expect(setPage).toHaveBeenCalledWith(2, { replace: true });
     });
   });
 
