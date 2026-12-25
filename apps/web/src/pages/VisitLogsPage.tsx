@@ -37,7 +37,7 @@ const VisitLogsPage = () => {
     const expectedPage = isDefaultVisitLogPage(page) ? undefined : String(page);
 
     if (rawPage !== expectedPage || duplicatePage !== undefined) {
-      setPage(page);
+      setPage(page, { replace: true });
     }
   }, [location.search, page, setPage]);
 
