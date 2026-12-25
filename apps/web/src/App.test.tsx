@@ -601,7 +601,7 @@ describe('App', () => {
     expect(window.location.search).toBe('?page=2');
   });
 
-  it('updates the page size and resets the current page', async () => {
+  it('resets the page on size change and restores both through browser history', async () => {
     renderApp('/visit-logs?page=2');
 
     expect(
@@ -620,6 +620,21 @@ describe('App', () => {
     expect(screen.queryByText('Page 2 of 2')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
     expect(screen.getByText('성수 복합용도 오피스 층')).toBeInTheDocument();
+    expect(window.location.search).toBe('?pageSize=5');
+
+    window.history.back();
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    expect(screen.getByLabelText('Page size')).toHaveValue('2');
+    expect(window.location.search).toBe('?page=2');
+
+    window.history.forward();
+
+    await waitFor(() => {
+      expect(screen.getByLabelText('Page size')).toHaveValue('5');
+      expect(screen.getByText('성수 복합용도 오피스 층')).toBeInTheDocument();
+      expect(window.location.search).toBe('?pageSize=5');
+    });
   });
 
   it('keeps search params when returning from a detail route', async () => {
