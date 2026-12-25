@@ -92,7 +92,8 @@
 ## PR 자동 리뷰
 
 같은 저장소의 PR을 열거나 다시 열거나 커밋을 추가하면 [AI Review](../.github/workflows/ai-review.yml)가 실행된다. 포크와 Dependabot PR은 제외한다.
-저장소의 Settings → Secrets and variables → Actions에 API 사용이 가능한 `OPENAI_API_KEY`를 등록한다. PR 변경 내용과 검토에 필요한 관련 코드가 OpenAI API로 전송되며 API 사용료가 발생한다.
+GitHub Actions 실행기에서 Ollama로 Qwen2.5-Coder 7B를 실행한다. GitHub가 제공하는 `GITHUB_TOKEN`으로 변경분을 읽고 별도 작업에서 결과를 게시한다. 실행 시간은 GitHub Actions 사용량에 포함된다.
+검토 범위는 GitHub에서 제공한 파일별 변경분이다. 변경분이 누락됐거나 입력 한도를 넘거나 모델이 응답을 끝내지 못하면 **검토 미완료**로 기록한다.
 
 - 최신 커밋의 리뷰에 **문제없음**과 검토 요약이 기록되고 `Publish AI review`가 성공하면 AI 검사를 통과한다. GitHub에는 COMMENT로 게시하며 필수 승인은 별도로 확인한다.
 - **수정 필요**가 나오면 지적 사항을 확인하고 수정 커밋을 같은 브랜치에 push한다. 새 커밋에 대한 리뷰 결과를 확인한다.
