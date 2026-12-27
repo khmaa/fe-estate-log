@@ -23,7 +23,7 @@ jobs:
         continue-on-error: true
         run: |
           docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.12.11
-          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:11434/api/version
+          curl --retry 10 --retry-all-errors --max-time 5 --retry-delay 2 -fsS http://127.0.0.1:11434/api/version
           docker exec ollama ollama pull qwen2.5-coder:7b
 
       - name: Review PR diff
