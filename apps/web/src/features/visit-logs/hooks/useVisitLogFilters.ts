@@ -54,7 +54,8 @@ const useVisitLogFilters = () => {
       updateSearchParams({ pageSize }, { replace: false }),
     setPinnedOnly: (pinnedOnly: boolean) => updateSearchParams({ pinnedOnly }),
     setQuery: (query: string) => updateSearchParams({ query }),
-    setSort: (sort: VisitLogSort) => updateSearchParams({ sort }),
+    setSort: (sort: VisitLogSort) =>
+      updateSearchParams({ sort }, { replace: false }),
     showAll: () =>
       updateSearchParams({
         pinnedOnly: defaultVisitLogFilters.pinnedOnly,
