@@ -437,6 +437,20 @@ describe('App', () => {
       await screen.findByText('삼성동 한강뷰 아파트 재방문'),
     ).toBeInTheDocument();
     expect(screen.queryByText('성수 복합용도 오피스 층')).toBeNull();
+
+    fireEvent.click(toggle);
+
+    expect(
+      await screen.findByText('성수 복합용도 오피스 층'),
+    ).toBeInTheDocument();
+    expect(window.location.search).toBe('');
+
+    window.history.back();
+
+    await waitFor(() => {
+      expect(window.location.search).toBe('?pinned=true');
+      expect(screen.queryByText('성수 복합용도 오피스 층')).toBeNull();
+    });
   });
 
   it('updates an existing visit log from the detail dialog', async () => {
@@ -599,6 +613,42 @@ describe('App', () => {
 
     expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
     expect(window.location.search).toBe('?page=2');
+  });
+
+  it('restores the pinned filter and page through browser history', async () => {
+    renderApp('/visit-logs?page=2');
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+
+    const pinned = screen.getByRole('button', { name: 'Pinned' });
+    fireEvent.click(pinned);
+
+    expect(
+      await screen.findByText('삼성동 한강뷰 아파트 재방문'),
+    ).toBeInTheDocument();
+    expect(pinned).toHaveAttribute('aria-pressed', 'true');
+    expect(window.location.search).toBe('?pinned=true');
+
+    fireEvent.click(pinned);
+    window.history.back();
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pinned' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    expect(window.location.search).toBe('?page=2');
+
+    window.history.forward();
+
+    expect(
+      await screen.findByText('삼성동 한강뷰 아파트 재방문'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pinned' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(window.location.search).toBe('?pinned=true');
   });
 
   it('restores the visit log sort and page when navigating back and forward', async () => {
