@@ -120,11 +120,18 @@ jobs:
                 'http://127.0.0.1:11434/api/chat',
               ], { input: JSON.stringify(payload), encoding: 'utf8' })
               const reply = JSON.parse(output)
-              if (!reply.done || reply.done_reason !== 'stop' || reply.prompt_eval_count >= 7168) {
-                return incomplete('모델의 입력 또는 출력 한도에 도달했습니다.')
+              if (reply?.done !== true || reply.done_reason !== 'stop') {
+                return incomplete('모델이 정상적으로 출력을 완료하지 못했습니다.')
+              }
+              if (!Number.isSafeInteger(reply.prompt_eval_count) || reply.prompt_eval_count < 1 ||
+                  reply.prompt_eval_count >= 7168) {
+                return incomplete('입력 토큰 수를 확인할 수 없거나 검토 한도를 초과했습니다.')
+              }
+              if (typeof reply.message?.content !== 'string' || !reply.message.content.trim()) {
+                return incomplete('모델 응답에 리뷰 본문이 없습니다.')
               }
               const result = JSON.parse(reply.message.content)
-              if (typeof result.complete !== 'boolean' || typeof result.summary !== 'string' ||
+              if (!result || typeof result.complete !== 'boolean' || typeof result.summary !== 'string' ||
                   !result.summary.trim() || !Array.isArray(result.findings) ||
                   !result.findings.every(item => item && locations.has(item.location) &&
                     typeof item.issue === 'string' && item.issue.trim())) {
