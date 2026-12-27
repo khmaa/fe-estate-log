@@ -601,6 +601,32 @@ describe('App', () => {
     expect(window.location.search).toBe('?page=2');
   });
 
+  it('restores the visit log sort and page when navigating back and forward', async () => {
+    renderApp('/visit-logs?page=2');
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Sort by'), {
+      target: { value: 'oldest' },
+    });
+
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
+    expect(screen.getByLabelText('Sort by')).toHaveValue('oldest');
+    expect(window.location.search).toBe('?sort=oldest');
+
+    window.history.back();
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    expect(screen.getByLabelText('Sort by')).toHaveValue('latest');
+    expect(window.location.search).toBe('?page=2');
+
+    window.history.forward();
+
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
+    expect(screen.getByLabelText('Sort by')).toHaveValue('oldest');
+    expect(window.location.search).toBe('?sort=oldest');
+  });
+
   it('resets the page on size change and restores both through browser history', async () => {
     renderApp('/visit-logs?page=2');
 
