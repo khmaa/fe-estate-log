@@ -1,6 +1,11 @@
 import { act, renderHook } from '@testing-library/react';
 import type React from 'react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import {
+  MemoryRouter,
+  Route,
+  Routes,
+  useNavigationType,
+} from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { useVisitLogFilters } from './useVisitLogFilters';
 
@@ -38,6 +43,29 @@ describe('useVisitLogFilters', () => {
     expect(result.current.filters.page).toBe(1);
     expect(result.current.filters.pageSize).toBe(2);
   });
+
+  it.each([
+    ['/?pinned=true', 'PUSH'],
+    ['/?sort=oldest', 'PUSH'],
+    ['/?query=gangnam', 'REPLACE'],
+  ])(
+    'uses %s as the starting URL for All and navigates with %s',
+    (url, action) => {
+      const { result } = renderHook(
+        () => ({
+          filters: useVisitLogFilters(),
+          navigation: useNavigationType(),
+        }),
+        { wrapper: createWrapper(url) },
+      );
+
+      act(() => {
+        result.current.filters.showAll();
+      });
+
+      expect(result.current.navigation).toBe(action);
+    },
+  );
 
   it('updates and clears query string filters through the setter helpers', () => {
     const { result } = renderHook(() => useVisitLogFilters(), {
