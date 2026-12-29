@@ -40,7 +40,7 @@ const useVisitLogFilters = () => {
     filters,
     hasActiveFilters,
     resetFilters: () =>
-      setSearchParams(new URLSearchParams(), { replace: true }),
+      setSearchParams(new URLSearchParams(), { replace: !hasActiveFilters }),
     clearPage: () => updateSearchParams({ page: defaultVisitLogFilters.page }),
     clearPageSize: () =>
       updateSearchParams({ pageSize: defaultVisitLogFilters.pageSize }),
