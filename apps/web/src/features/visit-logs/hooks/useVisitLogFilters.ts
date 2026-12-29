@@ -8,6 +8,7 @@ import {
 import {
   defaultVisitLogFilters,
   hasActiveVisitLogFilters,
+  isDefaultVisitLogSort,
 } from '../utils/visitLogFilters';
 
 const useVisitLogFilters = () => {
@@ -61,10 +62,13 @@ const useVisitLogFilters = () => {
     setSort: (sort: VisitLogSort) =>
       updateSearchParams({ sort }, { replace: false }),
     showAll: () =>
-      updateSearchParams({
-        pinnedOnly: defaultVisitLogFilters.pinnedOnly,
-        sort: defaultVisitLogFilters.sort,
-      }),
+      updateSearchParams(
+        {
+          pinnedOnly: defaultVisitLogFilters.pinnedOnly,
+          sort: defaultVisitLogFilters.sort,
+        },
+        { replace: !filters.pinnedOnly && isDefaultVisitLogSort(filters.sort) },
+      ),
   };
 };
 

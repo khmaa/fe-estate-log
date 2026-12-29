@@ -191,7 +191,7 @@ describe('App', () => {
     expect(window.location.search).toBe('');
   });
 
-  it('clears pinned-only and sort together with the All quick filter', async () => {
+  it('restores filters through history after selecting All twice', async () => {
     const searchParams = new URLSearchParams({
       query: '성수',
       pinned: 'true',
@@ -219,6 +219,27 @@ describe('App', () => {
     expect(
       await screen.findByRole('article', { name: '성수 복합용도 오피스 층' }),
     ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'All' }));
+    window.history.back();
+
+    expect(
+      await screen.findByRole('region', {
+        name: 'Nothing matched your filters',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Sort by')).toHaveValue('district');
+    expect(window.location.search).toBe(`?${searchParams}`);
+
+    window.history.forward();
+
+    expect(
+      await screen.findByRole('article', { name: '성수 복합용도 오피스 층' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'All', pressed: true }),
+    ).toBeInTheDocument();
+    expect(window.location.search).toBe(`?${updatedParams}`);
   });
 
   it('restores results from the filtered empty state', async () => {
