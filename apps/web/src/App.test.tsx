@@ -174,10 +174,14 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
-  it('resets visit log filters back to the default url state', async () => {
-    renderApp(
-      '/visit-logs?query=%EA%B0%95%EB%82%A8&sort=district&pinned=true&page=2&pageSize=5',
-    );
+  it('restores visit log filters through history after a reset', async () => {
+    const search = new URLSearchParams({
+      query: '강남',
+      sort: 'district',
+      pinned: 'true',
+      pageSize: '5',
+    });
+    renderApp(`/visit-logs?${search}`);
 
     expect(
       await screen.findByRole('button', { name: 'Reset filters' }),
@@ -189,6 +193,29 @@ describe('App', () => {
     expect(screen.getByLabelText('Sort by')).toHaveValue('latest');
     expect(screen.getByLabelText('Page size')).toHaveValue('2');
     expect(window.location.search).toBe('');
+
+    window.history.back();
+
+    await waitFor(() => {
+      expect(screen.getByLabelText('Search visit logs')).toHaveValue('강남');
+      expect(screen.getByLabelText('Sort by')).toHaveValue('district');
+      expect(screen.getByLabelText('Page size')).toHaveValue('5');
+      expect(
+        screen.getByRole('button', { name: 'Pinned', pressed: true }),
+      ).toBeInTheDocument();
+      expect(window.location.search).toBe(`?${search}`);
+    });
+
+    window.history.forward();
+
+    await waitFor(() => {
+      expect(screen.getByLabelText('Search visit logs')).toHaveValue('');
+      expect(
+        screen.getByRole('button', { name: 'All', pressed: true }),
+      ).toBeInTheDocument();
+      expect(screen.getByLabelText('Page size')).toHaveValue('2');
+      expect(window.location.search).toBe('');
+    });
   });
 
   it('restores filters through history after selecting All twice', async () => {

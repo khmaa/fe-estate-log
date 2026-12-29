@@ -155,11 +155,14 @@ describe('useVisitLogFilters', () => {
   });
 
   it('reports active filters and clears the query string back to defaults', () => {
-    const { result } = renderHook(() => useVisitLogFilters(), {
-      wrapper: createWrapper(
-        '/?query=gangnam&sort=district&pinned=true&page=2&pageSize=5',
-      ),
-    });
+    const { result } = renderHook(
+      () => ({ ...useVisitLogFilters(), navigation: useNavigationType() }),
+      {
+        wrapper: createWrapper(
+          '/?query=gangnam&sort=district&pinned=true&page=2&pageSize=5',
+        ),
+      },
+    );
 
     expect(result.current.hasActiveFilters).toBe(true);
 
@@ -167,6 +170,7 @@ describe('useVisitLogFilters', () => {
       result.current.resetFilters();
     });
 
+    expect(result.current.navigation).toBe('PUSH');
     expect(result.current.hasActiveFilters).toBe(false);
     expect(result.current.filters).toEqual({
       page: 1,
@@ -175,6 +179,12 @@ describe('useVisitLogFilters', () => {
       query: '',
       sort: 'latest',
     });
+
+    act(() => {
+      result.current.resetFilters();
+    });
+
+    expect(result.current.navigation).toBe('REPLACE');
   });
 
   it('clears each active filter back to its default state independently', () => {
