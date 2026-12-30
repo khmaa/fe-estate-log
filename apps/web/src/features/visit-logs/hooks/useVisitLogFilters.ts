@@ -4,6 +4,7 @@ import type { VisitLogSort } from '../types/visitLog';
 import {
   buildVisitLogSearchParams,
   parseVisitLogFilters,
+  type VisitLogFilterUpdates,
 } from '../utils/visitLogFilterSearchParams';
 import {
   defaultVisitLogFilters,
@@ -22,13 +23,7 @@ const useVisitLogFilters = () => {
   const hasActiveFilters = hasActiveVisitLogFilters(filters);
 
   const updateSearchParams = (
-    updates: {
-      page?: number;
-      pageSize?: number;
-      pinnedOnly?: boolean;
-      query?: string;
-      sort?: VisitLogSort;
-    },
+    updates: VisitLogFilterUpdates,
     { replace = true } = {},
   ) => {
     setSearchParams(buildVisitLogSearchParams(searchParams, updates), {
@@ -36,19 +31,24 @@ const useVisitLogFilters = () => {
     });
   };
 
+  const clearFilter = (key: keyof VisitLogFilterUpdates) => {
+    const defaultValue = defaultVisitLogFilters[key];
+    updateSearchParams(
+      { [key]: defaultValue },
+      { replace: filters[key] === defaultValue },
+    );
+  };
+
   return {
     filters,
     hasActiveFilters,
     resetFilters: () =>
       setSearchParams(new URLSearchParams(), { replace: !hasActiveFilters }),
-    clearPage: () => updateSearchParams({ page: defaultVisitLogFilters.page }),
-    clearPageSize: () =>
-      updateSearchParams({ pageSize: defaultVisitLogFilters.pageSize }),
-    clearPinnedOnly: () =>
-      updateSearchParams({ pinnedOnly: defaultVisitLogFilters.pinnedOnly }),
-    clearQuery: () =>
-      updateSearchParams({ query: defaultVisitLogFilters.query }),
-    clearSort: () => updateSearchParams({ sort: defaultVisitLogFilters.sort }),
+    clearPage: () => clearFilter('page'),
+    clearPageSize: () => clearFilter('pageSize'),
+    clearPinnedOnly: () => clearFilter('pinnedOnly'),
+    clearQuery: () => clearFilter('query'),
+    clearSort: () => clearFilter('sort'),
     setPage: (page: number, { replace = false } = {}) =>
       updateSearchParams({ page }, { replace }),
     setPageSize: (pageSize: number) =>
