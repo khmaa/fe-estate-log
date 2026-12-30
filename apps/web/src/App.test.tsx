@@ -174,6 +174,32 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
+  it('restores the sort chip and page through browser history', async () => {
+    renderApp('/visit-logs?sort=district&page=2');
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    const sortChip = { name: 'Clear Sort: District filter' };
+    fireEvent.click(screen.getByRole('button', sortChip));
+
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
+    expect(screen.getByLabelText('Sort by')).toHaveValue('latest');
+    expect(window.location.search).toBe('');
+
+    window.history.back();
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    expect(screen.getByRole('button', sortChip)).toBeInTheDocument();
+    expect(screen.getByLabelText('Sort by')).toHaveValue('district');
+    expect(window.location.search).toBe('?sort=district&page=2');
+
+    window.history.forward();
+
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
+    expect(screen.queryByRole('button', sortChip)).toBeNull();
+    expect(screen.getByLabelText('Sort by')).toHaveValue('latest');
+    expect(window.location.search).toBe('');
+  });
+
   it('restores visit log filters through history after a reset', async () => {
     const search = new URLSearchParams({
       query: '강남',

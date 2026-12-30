@@ -187,6 +187,39 @@ describe('useVisitLogFilters', () => {
     expect(result.current.navigation).toBe('REPLACE');
   });
 
+  it.each([
+    ['clearQuery', '/?query=gangnam'],
+    ['clearSort', '/?sort=oldest'],
+    ['clearPinnedOnly', '/?pinned=true'],
+    ['clearPage', '/?page=2'],
+    ['clearPageSize', '/?pageSize=5'],
+  ] as const)(
+    'adds history only for an active filter chip: %s',
+    (clear, url) => {
+      const { result } = renderHook(
+        () => ({ ...useVisitLogFilters(), navigation: useNavigationType() }),
+        { wrapper: createWrapper(url) },
+      );
+
+      act(() => result.current[clear]());
+      expect(result.current.navigation).toBe('PUSH');
+      expect(result.current.hasActiveFilters).toBe(false);
+
+      act(() => result.current[clear]());
+      expect(result.current.navigation).toBe('REPLACE');
+    },
+  );
+
+  it('replaces history when typing a query', () => {
+    const { result } = renderHook(
+      () => ({ ...useVisitLogFilters(), navigation: useNavigationType() }),
+      { wrapper: createWrapper('/') },
+    );
+
+    act(() => result.current.setQuery('gangnam'));
+    expect(result.current.navigation).toBe('REPLACE');
+  });
+
   it('clears each active filter back to its default state independently', () => {
     const { result } = renderHook(() => useVisitLogFilters(), {
       wrapper: createWrapper(
