@@ -67,6 +67,27 @@ describe('useVisitLogFilters', () => {
     },
   );
 
+  it.each([
+    ['/', 'latest', 'REPLACE'],
+    ['/?sort=oldest&query=gangnam', 'oldest', 'REPLACE'],
+    ['/?sort=district&page=2', 'district', 'PUSH'],
+    ['/?sort=oldest', 'latest', 'PUSH'],
+  ] as const)(
+    'navigates with %s as the starting URL for sort %s using %s',
+    (url, sort, action) => {
+      const { result } = renderHook(
+        () => ({ ...useVisitLogFilters(), navigation: useNavigationType() }),
+        { wrapper: createWrapper(url) },
+      );
+
+      act(() => result.current.setSort(sort));
+
+      expect(result.current.navigation).toBe(action);
+      expect(result.current.filters.sort).toBe(sort);
+      expect(result.current.filters.page).toBe(1);
+    },
+  );
+
   it('updates and clears query string filters through the setter helpers', () => {
     const { result } = renderHook(() => useVisitLogFilters(), {
       wrapper: createWrapper(

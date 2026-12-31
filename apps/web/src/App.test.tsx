@@ -725,7 +725,7 @@ describe('App', () => {
     expect(window.location.search).toBe('?pinned=true');
   });
 
-  it('restores the visit log sort and page when navigating back and forward', async () => {
+  it('restores the previous page after reselecting the active sort', async () => {
     renderApp('/visit-logs?page=2');
 
     expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
@@ -737,6 +737,10 @@ describe('App', () => {
     expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
     expect(screen.getByLabelText('Sort by')).toHaveValue('oldest');
     expect(window.location.search).toBe('?sort=oldest');
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Oldest', pressed: true }),
+    );
 
     window.history.back();
 
