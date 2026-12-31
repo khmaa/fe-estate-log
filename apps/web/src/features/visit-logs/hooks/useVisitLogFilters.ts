@@ -60,7 +60,14 @@ const useVisitLogFilters = () => {
       ),
     setQuery: (query: string) => updateSearchParams({ query }),
     setSort: (sort: VisitLogSort) =>
-      updateSearchParams({ sort }, { replace: false }),
+      updateSearchParams(
+        { sort },
+        {
+          replace:
+            sort === filters.sort &&
+            filters.page === defaultVisitLogFilters.page,
+        },
+      ),
     showAll: () =>
       updateSearchParams(
         {
