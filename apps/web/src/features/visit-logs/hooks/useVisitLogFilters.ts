@@ -74,7 +74,12 @@ const useVisitLogFilters = () => {
           pinnedOnly: defaultVisitLogFilters.pinnedOnly,
           sort: defaultVisitLogFilters.sort,
         },
-        { replace: !filters.pinnedOnly && isDefaultVisitLogSort(filters.sort) },
+        {
+          replace:
+            !filters.pinnedOnly &&
+            isDefaultVisitLogSort(filters.sort) &&
+            filters.page === defaultVisitLogFilters.page,
+        },
       ),
   };
 };

@@ -244,6 +244,29 @@ describe('App', () => {
     });
   });
 
+  it('restores the previous page after reselecting All', async () => {
+    renderApp('/visit-logs?page=2');
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+
+    const activeAll = { name: 'All', pressed: true };
+    fireEvent.click(screen.getByRole('button', activeAll));
+
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
+    expect(window.location.search).toBe('');
+
+    fireEvent.click(screen.getByRole('button', activeAll));
+    window.history.back();
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    expect(window.location.search).toBe('?page=2');
+
+    window.history.forward();
+
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
+    expect(window.location.search).toBe('');
+  });
+
   it('restores filters through history after selecting All twice', async () => {
     const searchParams = new URLSearchParams({
       query: '성수',

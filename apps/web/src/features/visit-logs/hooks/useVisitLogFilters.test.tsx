@@ -47,6 +47,7 @@ describe('useVisitLogFilters', () => {
   it.each([
     ['/?pinned=true', 'PUSH'],
     ['/?sort=oldest', 'PUSH'],
+    ['/?page=2', 'PUSH'],
     ['/?query=gangnam', 'REPLACE'],
   ])(
     'uses %s as the starting URL for All and navigates with %s',
@@ -63,6 +64,7 @@ describe('useVisitLogFilters', () => {
         result.current.filters.showAll();
       });
 
+      expect(result.current.filters.filters.page).toBe(1);
       expect(result.current.navigation).toBe(action);
     },
   );
